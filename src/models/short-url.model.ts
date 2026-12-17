@@ -1,4 +1,4 @@
-import mongoose from 'mongoose'
+import mongoose, { Document } from 'mongoose'
 const { v4: uuidv4 } = require('uuid')
 
 const generateShortId = () => {
