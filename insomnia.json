@@ -1,0 +1,194 @@
+{
+    "_type": "export",
+    "__export_format": 4,
+    "__export_date": "2024-04-05T11:16:41.293Z",
+    "__export_source": "insomnia.desktop.app:v2023.5.8",
+    "resources": [
+        {
+            "_id": "req_dde975de8d874fafbf03248f87e7bacf",
+            "parentId": "wrk_49ec7d9f7ea74c42b73180c976fcd3b9",
+            "modified": 1712315675915,
+            "created": 1712298954407,
+            "url": "http://localhost:3000/api/url",
+            "name": "Create short URL",
+            "description": "",
+            "method": "POST",
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n\t\"destination\": \"https://github.com/\"\n}"
+            },
+            "parameters": [],
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "insomnia/2023.5.8"
+                }
+            ],
+            "authentication": {},
+            "metaSortKey": -1712298954408,
+            "isPrivate": false,
+            "settingStoreCookies": true,
+            "settingSendCookies": true,
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingRebuildPath": true,
+            "settingFollowRedirects": "global",
+            "_type": "request"
+        },
+        {
+            "_id": "wrk_49ec7d9f7ea74c42b73180c976fcd3b9",
+            "parentId": null,
+            "modified": 1712298588961,
+            "created": 1712298588961,
+            "name": "urlshortener",
+            "description": "",
+            "scope": "collection",
+            "_type": "workspace"
+        },
+        {
+            "_id": "req_f660da774a6d4c62afd62b3289371534",
+            "parentId": "wrk_49ec7d9f7ea74c42b73180c976fcd3b9",
+            "modified": 1712315687231,
+            "created": 1712314268390,
+            "url": "http://localhost:3000/api/url/787041",
+            "name": "Get short URL",
+            "description": "",
+            "method": "GET",
+            "body": {
+                "mimeType": "application/json",
+                "text": ""
+            },
+            "parameters": [],
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "insomnia/2023.5.8"
+                }
+            ],
+            "authentication": {},
+            "metaSortKey": -1712298954358,
+            "isPrivate": false,
+            "settingStoreCookies": true,
+            "settingSendCookies": true,
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingRebuildPath": true,
+            "settingFollowRedirects": "global",
+            "_type": "request"
+        },
+        {
+            "_id": "req_bbb3c41ba43c4016949a7f84fd12ab29",
+            "parentId": "wrk_49ec7d9f7ea74c42b73180c976fcd3b9",
+            "modified": 1712315694299,
+            "created": 1712314926953,
+            "url": "http://localhost:3000/787041",
+            "name": "Handle redirect",
+            "description": "",
+            "method": "GET",
+            "body": {
+                "mimeType": "application/json",
+                "text": ""
+            },
+            "parameters": [],
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "insomnia/2023.5.8"
+                }
+            ],
+            "authentication": {},
+            "metaSortKey": -1712298954308,
+            "isPrivate": false,
+            "settingStoreCookies": true,
+            "settingSendCookies": true,
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingRebuildPath": true,
+            "settingFollowRedirects": "global",
+            "_type": "request"
+        },
+        {
+            "_id": "req_6a74961688f847d68939d8fc871fe8a2",
+            "parentId": "wrk_49ec7d9f7ea74c42b73180c976fcd3b9",
+            "modified": 1712315274482,
+            "created": 1712315262643,
+            "url": "http://localhost:3000/api/analytics",
+            "name": "Get analytics",
+            "description": "",
+            "method": "GET",
+            "body": {
+                "mimeType": "application/json",
+                "text": ""
+            },
+            "parameters": [],
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "insomnia/2023.5.8"
+                }
+            ],
+            "authentication": {},
+            "metaSortKey": -1712298954258,
+            "isPrivate": false,
+            "settingStoreCookies": true,
+            "settingSendCookies": true,
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingRebuildPath": true,
+            "settingFollowRedirects": "global",
+            "_type": "request"
+        },
+        {
+            "_id": "env_3314c4d50cb178ecb11b899d3f5f495f52396f0b",
+            "parentId": "wrk_49ec7d9f7ea74c42b73180c976fcd3b9",
+            "modified": 1712298588979,
+            "created": 1712298588979,
+            "name": "Base Environment",
+            "data": {},
+            "dataPropertyOrder": null,
+            "color": null,
+            "isPrivate": false,
+            "metaSortKey": 1712298588979,
+            "_type": "environment"
+        },
+        {
+            "_id": "jar_3314c4d50cb178ecb11b899d3f5f495f52396f0b",
+            "parentId": "wrk_49ec7d9f7ea74c42b73180c976fcd3b9",
+            "modified": 1712315696746,
+            "created": 1712298588987,
+            "name": "Default Jar",
+            "cookies": [
+                {
+                    "key": "_gh_sess",
+                    "value": "3VirVlt4O5koP0uyAoelVnFDmz45tHa653WpFjYFwvIDhGaJ1d%2FaTgvlJIxtHIrDiMd9aVXDTwa1OuGVz7QeQohv%2BEozF%2F%2FZwIuqEZFp8to6I4bbTFf%2BzuAMB2DKp8%2BpcengK3U4COgy3kNJuXULtGSHB2XZ2SF53LO1UBuyghb60ktQ4UHWluCM7MY2NclyWDwAhZPNC8vEzzM60pPdlNbzg9J43Xd6OdJWU%2FwWEwKPYLf4oCAIdh4AzRWDdaXOzPnT21StwpveN9dMnXVY%2FA%3D%3D--6XSoSZm1aGhRSESy--Ap2ZzPKMVJwue%2B997bhJbw%3D%3D",
+                    "domain": "localhost",
+                    "path": "/",
+                    "secure": true,
+                    "httpOnly": true,
+                    "hostOnly": true,
+                    "creation": "2024-04-05T11:14:56.743Z",
+                    "lastAccessed": "2024-04-05T11:14:56.743Z",
+                    "sameSite": "lax",
+                    "id": "36916072955291956"
+                }
+            ],
+            "_type": "cookie_jar"
+        }
+    ]
+}
