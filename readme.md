@@ -54,5 +54,3 @@ After running the build again, the error was gone.
 - There are still 20 moderate vulnerabilities to be solved.
 
 - The project passes Semgrep and Gitleaks scans but that only means the project did not match any known rule, and is not a proof that the code is secure. Tests and manual review are needed.
-
-- The `main` branch is not protected, as no control was activated. So a red pipeline does not block a merge.
