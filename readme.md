@@ -1,3 +1,20 @@
+# URL Shortener API with a secure CI/CD pipeline
+
+*Work in progress*
+
+This repo uses a simple URL shortener API to try and test the process of a Secure CI/CD pipeline. The pipeline runs tests, builds, runs an audit and then scans the code for secrets and vulnerabilities.
+The pipeline fails at critical or high severity findings.
+
+![CI](https://github.com/lopezrunco/urlshortener-api/actions/workflows/ci.yml/badge.svg)
+
+## Pipeline:
+
+- Tests: Detects bugs in the codebase.
+- Build: Compiles the code and detects compilation errors.
+- npm audit: Scans the dependencies of the project looking for vulnerabilities.
+- Gitleaks: Detects secrets (passwords, tokens, etc) on all the commit history.
+- Semgrep: Scans for vulnerabilities on the codebase without executing the app.
+
 ## The problem:
 
 The pipeline triggered an error when running `npm audit`, detecting a total of 42 vulnerabilities (9 high, 4 critical).
