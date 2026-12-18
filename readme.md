@@ -44,3 +44,15 @@ The error was solved by adding Document imports in `src/models/short-url.model.t
 After running the build again, the error was gone.
 
 ![Pipeline clean](./docs/screenshots/03-green-run.png)
+
+## Known limitations:
+
+- Not a single route requires authentication (like `/api/analytics`). The original project promised authentication and it does not exist. To be implemented.
+
+- The exceptions are not being handled (the `async` functions do not have `try/catch`), so a database failure could stop the process (not tested). Some short IDs are prone to be duplicated (not tested).
+
+- There are still 20 moderate vulnerabilities to be solved.
+
+- The project passes Semgrep and Gitleaks scans but that only means the project did not match any known rule, and is not a proof that the code is secure. Tests and manual review are needed.
+
+- The `main` branch is not protected, as no control was activated. So a red pipeline does not block a merge.
