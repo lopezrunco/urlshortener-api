@@ -47,7 +47,7 @@ After running the build again, the error was gone.
 
 ## Known limitations:
 
-- Not a single route requires authentication (like `/api/analytics`). The original project promised authentication and it does not exist. To be implemented.
+- The route `/api/analytics` is protected by `x-api-key` authentication middleware. The rest of the routes remain public. The authentication is limited to a single shared key, with no users or expiration.
 
 - The exceptions are not being handled (the `async` functions do not have `try/catch`), so a database failure could stop the process (not tested). Some short IDs are prone to be duplicated (not tested).
 
