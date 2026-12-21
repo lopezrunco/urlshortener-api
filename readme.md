@@ -77,7 +77,7 @@ After running the build again, the error was gone.
 
 - The route `/api/analytics` is protected by `x-api-key` authentication middleware. The rest of the routes remain public. The authentication is limited to a single shared key, with no users or expiration.
 
-- The exceptions are not being handled (the `async` functions do not have `try/catch`), so a database failure could stop the process (not tested). Some short IDs are prone to be duplicated (not tested).
+- The exceptions are being handled by `try/catch` blocks. Database errors return 500 and redirection still works even if the analytics record saving fails. The tests only cover two cases: `/api/url/:shortId` and the redirection (Failure while saving the analytic record). Some short IDs are prone to be duplicated (not tested).
 
 - There are still 20 moderate vulnerabilities to be solved.
 
