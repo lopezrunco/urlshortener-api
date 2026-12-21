@@ -15,6 +15,34 @@ The pipeline fails at critical or high severity findings.
 - Gitleaks: Detects secrets (passwords, tokens, etc) on all the commit history.
 - Semgrep: Scans for vulnerabilities on the codebase without executing the app.
 
+## Getting started:
+
+### Prerequisites
+
+- node.js (version 20)
+- npm
+- MongoDB database
+
+### Installation
+
+1. Clone the repo: `git clone https://github.com/lopezrunco/urlshortener-api.git`
+2. Change directory `cd urlshortener-api`
+3. Install NPM packages: `npm ci`
+4. Create .env file with environment variables.
+   ```
+    API_KEY=api-key
+    PORT=3000
+    DB_HOST=your-db-host
+    DB_PORT=27017
+    DB_NAME=your-db-name
+    DB_USER=your-db-user-name
+    DB_PASSWORD=your-db-password
+   ```
+    You can generate the `API_KEY` by running `openssl rand -hex 32`.
+5. Run tests: `npm run test`
+6. Start development server: `npm run dev`
+7. Build the project: `npm run build`
+
 ## The problem:
 
 The pipeline triggered an error when running `npm audit`, detecting a total of 42 vulnerabilities (9 high, 4 critical).
