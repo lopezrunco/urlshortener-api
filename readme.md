@@ -11,6 +11,7 @@ The pipeline fails at critical or high severity findings.
 
 - Tests: Detects bugs in the codebase.
 - Build: Compiles the code and detects compilation errors.
+- Smoke: Starts the app against a real MongoDB database and detects errors like breaking changes from dependency upgrades or startup failures (things that the test mocks do not see).
 - npm audit: Scans the dependencies of the project looking for vulnerabilities.
 - Gitleaks: Detects secrets (passwords, tokens, etc) on all the commit history.
 - Semgrep: Scans for vulnerabilities on the codebase without executing the app.
@@ -100,8 +101,16 @@ In Mongoose v9, these options are rejected and throw an error. The solution was 
 
 Why the pipeline didn't catch it? Two things hid the bug:
 
-1. The tests only mock the connection to the database. Only by running the container the bug was visible. 
+1. The tests only mock the connection to the database. The bug only became visible when I ran the container. 
 
 2. The compiler didn't catch this because the line `as mongoose.ConnectOptions` was ordering the TypeScript compiler to accept the object, so it did not check the options.  
 
-If the pipeline had tried to connect to a real DB, the error would have shown up the same way. A solution would be to add a new job to the workflow that creates a MongoDB container and attempts to connect. That would stop the pipeline and detect the error (This is not implemented yet).
+**Fix:** I added a `smoke` job that starts the app against a real MongoDB database. If the app cannot connect, it stops the pipeline (`curl` fails with code 7 "Could not connect" because the app only calls `listen` after it successfully connects to the database).
+
+**Proof:** I created a disposable branch (it was never merged), reintroducing the `mongooseOptions` block for testing purposes. In the pull request, the unit tests, Semgrep and Gitleaks stayed green but `smoke` failed:
+
+![Checks: three green, smoke failing](./docs/screenshots/04-smoke-catches-bug.png)
+
+![Smoke log with the MongoParseError](./docs/screenshots/05-smoke-failure-log.png)
+
+`smoke` is now a required status check on the `main` branch.
