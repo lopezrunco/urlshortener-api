@@ -108,6 +108,11 @@ After running the build again, the error was gone.
 
 - The project passes Semgrep and Gitleaks scans but that only means the project did not match any known rule, and is not a proof that the code is secure. Tests and manual review are needed.
 
+- A rate limiting middleware was added to the routes POST `/api/url` (10 requests per minute per IP) and GET `/:shortId` (50 requests per minute per IP). 
+
+    - The routes GET `/api/url/:shortId` and GET `/api/analytics` have no rate limit (in this case, an attacker could try to guess the API key by brute force (not tested). This is only a practical risk if the key is weak. 
+    - `express-rate-limit` keeps the counters in memory, so if the app reboots, the counters reset as well. If there are two instances running at the same time: each instance keeps its own counters, so the real limit is multiplied by the number of instances.
+
 ## Bugs missed in the pipeline:
 
 After upgrading Mongoose to v9, the `index.ts` triggered an error during the connection to the database. This block was responsible:
