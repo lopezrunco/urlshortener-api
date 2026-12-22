@@ -77,7 +77,11 @@ After running the build again, the error was gone.
 
 - The route `/api/analytics` is protected by `x-api-key` authentication middleware. The rest of the routes remain public. The authentication is limited to a single shared key, with no users or expiration.
 
-- The exceptions are being handled by `try/catch` blocks. Database errors return 500 and redirection still works even if the analytics record saving fails. The tests only cover two cases: `/api/url/:shortId` and the redirection (Failure while saving the analytic record). Some short IDs are prone to be duplicated (not tested).
+- The exceptions are being handled by `try/catch` blocks. Database errors return 500 and redirection still works even if the analytics record saving fails.
+
+- The tests cover: a database failure on `/api/url/:shortId`, a redirection when saving the click fails and the ID retry logic (success and giving up). `createShortUrl` with a non-duplicate database error and `getAnalytics` failures are not tested yet. 
+
+- When a generated ID is duplicated, it attempts to generate it again until a maximum of 3 attempts (tested). This is still a limitation: the IDs only have 6 hexadecimal characters (about 16.7 million combinations). As the number of IDs grows, collisions become more frequent. The best long-term approach is longer IDs.
 
 - There are still 20 moderate vulnerabilities to be solved.
 
