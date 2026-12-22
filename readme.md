@@ -86,3 +86,22 @@ After running the build again, the error was gone.
 - There are still 20 moderate vulnerabilities to be solved.
 
 - The project passes Semgrep and Gitleaks scans but that only means the project did not match any known rule, and is not a proof that the code is secure. Tests and manual review are needed.
+
+## Bugs missed in the pipeline:
+
+After upgrading Mongoose to v9, the `index.ts` triggered an error during the connection to the database. This block was responsible:
+```ts
+const mongooseOptions: ConnectOptions = {
+    useNewUrlParser: true,
+    useUnifiedTopology: true
+} as mongoose.ConnectOptions
+```
+In Mongoose v9, these options are rejected and throw an error. The solution was to delete the whole block.
+
+Why the pipeline didn't catch it? Two things hid the bug:
+
+1. The tests only mock the connection to the database. Only by running the container the bug was visible. 
+
+2. The compiler didn't catch this because the line `as mongoose.ConnectOptions` was ordering the TypeScript compiler to accept the object, so it did not check the options.  
+
+If the pipeline had tried to connect to a real DB, the error would have shown up the same way. A solution would be to add a new job to the workflow that creates a MongoDB container and attempts to connect. That would stop the pipeline and detect the error (This is not implemented yet).
