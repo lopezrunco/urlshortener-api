@@ -1,0 +1,9 @@
+.env
+.github
+.git
+node_modules
+dist
+notes.md
+insomnia.json
+readme.md
+docs
