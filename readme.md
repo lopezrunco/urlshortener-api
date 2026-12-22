@@ -44,6 +44,26 @@ The pipeline fails at critical or high severity findings.
 6. Start development server: `npm run dev`
 7. Build the project: `npm run build`
 
+### Run with Docker:
+
+*The MongoDB database must already be up and running and reachable from the container (Inside the container, `localhost` is the container itself, so a MongoDB database running on your computer would not be reachable with `DB_HOST=localhost`).*
+
+1. Build the image: 
+```sh
+docker build -t urlshortener-api .
+```
+
+2. Run the container: 
+```sh
+docker run --rm -p 3000:3000 --env-file .env urlshortener-api
+```
+An image with the baked credentials would be accessible to anyone once published. For that reason, the .env file is passed via `--env-file`. `3000` is the value of `PORT` in the `.env` file.
+
+3. Check from the terminal that the app is running:
+```sh
+curl http://localhost:3000/check
+```
+
 ## The problem:
 
 The pipeline triggered an error when running `npm audit`, detecting a total of 42 vulnerabilities (9 high, 4 critical).
