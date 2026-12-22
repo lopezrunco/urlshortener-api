@@ -1,15 +1,10 @@
-import mongoose, { ConnectOptions } from 'mongoose'
+import mongoose from 'mongoose'
 import { getDbConnectionString } from './utils/get-db-connection-string'
 
 require('dotenv').config()
 import app from './app'
 
-const mongooseOptions: ConnectOptions = {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-} as mongoose.ConnectOptions
-
-mongoose.connect(getDbConnectionString(), mongooseOptions)
+mongoose.connect(getDbConnectionString())
     .then(() => {
         app.listen(process.env.PORT)
         console.log(`Application listening at http://localhost:${process.env.PORT}`);
