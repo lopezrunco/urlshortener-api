@@ -1,4 +1,4 @@
-# URL Shortener API with a secure CI/CD pipeline
+I attached a screenshot showing the message and the region.# URL Shortener API with a secure CI/CD pipeline
 
 *Work in progress*
 
@@ -40,6 +40,7 @@ The pipeline fails at critical or high severity findings.
     DB_PASSWORD=your-db-password
    ```
     You can generate the `API_KEY` by running `openssl rand -hex 32`.
+    The variable `TRUST_PROXY` is optional, leave it usndet for local development. Set it only when the API is behind a proxy or a load balancer, setting the number of proxies in front of the app (for example: 1). When activating it without a proxy in front, the clients can fake their IP with the `X-Forwarded-For` header and bypass the rate limit.
 5. Run tests: `npm run test`
 6. Start development server: `npm run dev`
 7. Build the project: `npm run build`
