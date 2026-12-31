@@ -1,4 +1,4 @@
-I attached a screenshot showing the message and the region.# URL Shortener API with a secure CI/CD pipeline
+# URL Shortener API with a secure CI/CD pipeline
 
 *Work in progress*
 
